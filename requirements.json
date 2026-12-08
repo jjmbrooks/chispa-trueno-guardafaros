@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "frozen": true,
+  "userWords": "t120u: «Ok vamos a hacer una prueba real. Crea un juego para la clase de hoy martes 8 de diciembre del Átomo al Universo, ya está la planeación hecha, coordínate con Aguilar para esto. Al ser un solo tema me imagino que será un juego pequeño. Deja a Aguilar tomar las decisiones pedagogicos y tú toma las decisiones técnicas. Dos prioridades: 1. Divertido 2. Pedagogico. Preséntame un producto terminado, ya traducido y funcional.»\nt122u: «Publicarlo en su propio repo, una temática diferente, lo van a jugar en el celular. Si hay forma de tener algún ranking o compartir alguna pantalla de logro mejor»\nt124u: «Ya revise el juego, pero no parece un juego en absoluto, es un test interactivo. Que plantilla de juego usaste?»\n[pt125u] «2. Vamos a construir el juego en otro repo, pero está vez con una plantilla de verdad, sigue más el flujo de trabajo de game-anything. Antes de proceder, dime tipo, estilo y mecánica, personajes o historia y/o los elementos que debes dar a Game anything.»\n[clarify reply]\nt125s483: «Adelante con Chispa y Trueno, publícalo en su repo nuevo»\n[round 01]\nCorrección transmitida: Brooks ahora quiere nombres: pedir «Nombre(s)» al inicio (opcional, por defecto «Pareja de Faraday»); la tarjeta se crea en el celular y el nombre no se envía.",
+  "requirements": [
+    {
+      "id": "R1",
+      "source": "user",
+      "quote": "no parece un juego en absoluto, es un test interactivo",
+      "text": "Es un juego de acción en tiempo real: sin preguntas, sin opciones de respuesta, sin pantallas de lección. La física decide el resultado de la acción.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R2",
+      "source": "user",
+      "quote": "con una plantilla de verdad, sigue más el flujo de trabajo de game-anything",
+      "text": "Se parte de la plantilla de género timing-arcade de Game-Anything (tema zero-cross) con ga init, conservando reloj fijo, bucle abrir/ritmo/final, retroalimentación, reintento y kernel. Se reemplazan escenario, reglas y final.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R3",
+      "source": "user",
+      "quote": "Dos prioridades: 1. Divertido 2. Pedagogico",
+      "text": "Primero diversión: ritmo, combo, chispas, personajes que reaccionan. Después pedagogía: la inducción se aprende por lo que hace el mundo.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R4",
+      "source": "user",
+      "quote": "lo van a jugar en el celular",
+      "text": "Vertical 390x844 (mínimo 360 px de ancho), solo toque, botones de al menos 44 px, texto de al menos 14 px, un solo HTML sin conexión ni peticiones externas, Android de gama baja.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R5",
+      "source": "user",
+      "quote": "ya traducido",
+      "text": "Todo el texto visible en español (locale es-MX como predeterminado).",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R6",
+      "source": "user",
+      "quote": "una temática diferente",
+      "text": "Temática distinta de AstroPark (sin parque de diversiones espacial ni aliens) y distinta de la opción B: cuadrilla de mantenimiento de faros en la Costa Grande, estilo Bold Comic.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R7",
+      "source": "harness",
+      "assumed": true,
+      "text": "Parejas en un solo celular: en la pantalla de inicio cada quien elige su personaje (Chispa o Trueno); en el juego los dos turnan el control por ronda, con un aviso grande «¡Te toca, Trueno!».",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R8",
+      "source": "harness",
+      "assumed": true,
+      "text": "Sesión de unos 10 minutos: 3 niveles de 1.5 a 3 minutos, con reintentos.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R9",
+      "source": "user",
+      "text": "Al inicio pide «Nombre(s)» (opcional, por defecto «Pareja de Faraday»). Al final genera sola la tarjeta de logro PNG y la comparte por WhatsApp (Web Share) con respaldo «Descargar imagen». El nombre no se envía a ningún lado; el récord queda solo en ese celular.",
+      "check": {
+        "kind": "play"
+      },
+      "quote": "Adelante con Chispa y Trueno, publícalo en su repo nuevo"
+    },
+    {
+      "id": "R10",
+      "source": "domain",
+      "text": "Solo hay corriente mientras el imán (rotor) se mueve respecto a la bobina. Sin movimiento la aguja vuelve al centro y la luz baja.",
+      "check": {
+        "kind": "state",
+        "seed": 1,
+        "script": [
+          "wait",
+          "wait",
+          "wait"
+        ],
+        "expect": "s.speed === 0 && s.needle === 0"
+      }
+    },
+    {
+      "id": "R11",
+      "source": "domain",
+      "text": "Impulsar al pasar el polo norte mueve la aguja a un lado; impulsarla al pasar el polo sur la mueve al otro. El nivel 1 pide ambas direcciones.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R12",
+      "source": "domain",
+      "text": "Más corriente con más rapidez, más vueltas de bobina y un imán más fuerte (sin fórmulas).",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R13",
+      "source": "domain",
+      "text": "No hay energía gratis: el generador solo entrega mientras la pareja lo mantiene girando; al soltar, se apaga. Aplicaciones visibles: dinamo de bici, linterna de manivela, generador del Eco-refugio.",
+      "check": {
+        "kind": "play"
+      }
+    },
+    {
+      "id": "R14",
+      "source": "domain",
+      "text": "Fuera de alcance: ley de Lenz, ley de Ohm, fórmulas y cálculos.",
+      "check": {
+        "kind": "visual"
+      }
+    },
+    {
+      "id": "R15",
+      "source": "user",
+      "quote": "publícalo en su repo nuevo",
+      "text": "Se publica en un repo público nuevo jjmbrooks/chispa-trueno-guardafaros con GitHub Pages.",
+      "check": {
+        "kind": "play"
+      }
+    }
+  ]
+}

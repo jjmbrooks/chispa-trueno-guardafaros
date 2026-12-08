@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "beats": [
+    {
+      "id": "opening",
+      "kind": "teach",
+      "intendedDifficulty": 1,
+      "newConcepts": [
+        "Solo hay corriente con movimiento",
+        "Polo N a la derecha, polo S a la izquierda"
+      ],
+      "rules": [
+        "K1",
+        "K2"
+      ],
+      "goal": "Llevar la aguja 8 veces a cada zona."
+    },
+    {
+      "id": "rhythm",
+      "kind": "practise",
+      "intendedDifficulty": 2,
+      "newConcepts": [
+        "Más rapidez, vueltas e imán dan más corriente"
+      ],
+      "rules": [
+        "K1",
+        "K3"
+      ],
+      "goal": "Mantener 3 LED encendidos 7 s."
+    },
+    {
+      "id": "finale",
+      "kind": "climax",
+      "intendedDifficulty": 4,
+      "newConcepts": [
+        "No hay energía gratis"
+      ],
+      "rules": [
+        "K1",
+        "K4"
+      ],
+      "goal": "Mantener el faro encendido 25 s con ráfagas; luego soltar."
+    }
+  ],
+  "sessionMinutes": 10
+}

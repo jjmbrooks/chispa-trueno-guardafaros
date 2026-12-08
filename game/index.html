@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" data-pack="bold-comic" data-ga-flow="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e3a94b">
+  <title>Chispa y Trueno: guardafaros</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style-pack/entry.css" data-ga-style>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main data-ga-world data-ga-art-stage id="stage" data-status="playing">
+    <canvas aria-hidden="true"></canvas>
+    <header id="hud" data-ga-hud>
+      <div class="row">
+        <p id="level" class="ga-hud"></p>
+        <span class="spacer"></span>
+        <button type="button" class="ga-button small" id="sound" aria-pressed="false">Sonido</button>
+        <button type="button" class="ga-button small" id="pause" data-ga-ui="pause">Pausa</button>
+      </div>
+      <p id="goal" class="goal" data-ga-goal></p>
+      <div class="row" id="stats" data-ga-hud="critical">
+        <span class="ga-hud chip" id="progress" data-ga-meter="good"></span>
+        <span class="ga-hud chip" id="streak"></span>
+        <span class="ga-hud chip" id="points"></span>
+      </div>
+      <div id="timebar" aria-hidden="true"><i></i></div>
+    </header>
+    <div id="news" class="ga-toast" data-ga-feedback aria-live="polite" hidden></div>
+    <div id="swap" class="ga-toast" hidden></div>
+    <div id="controls">
+      <button type="button" class="ga-button" id="impulse" data-ga-action="act" data-ga-world-object="act" data-primary aria-keyshortcuts="Space">¡IMPULSO!</button>
+    </div>
+
+    <section id="intro" class="ga-menu panel" data-ga-run-ready role="dialog" aria-modal="true" aria-labelledby="intro-title">
+      <h1 id="intro-title" data-ga-copy="title">Chispa y Trueno<small>guardafaros</small></h1>
+      <p class="story">Pasó el huracán y el faro de la Costa Grande se quedó sin luz. Los barcos no ven la costa. Solo queda un generador de manivela: un imán que gira junto a una bobina.</p>
+      <p class="how">Toquen <b>¡IMPULSO!</b> justo cuando un polo del imán pase por la bobina. Mientras más rápido gire, más luz.</p>
+      <label for="names">Nombre(s)</label>
+      <input id="names" type="text" maxlength="40" placeholder="Ana y Luis" autocomplete="off" enterkeyhint="go">
+      <p class="note">La tarjeta se crea en este celular: el nombre no se envía a ningún lado.</p>
+      <button type="button" class="ga-button big" data-primary data-ga-ui="start" id="start">¡A encender el faro!</button>
+    </section>
+
+    <section id="interlude" class="ga-menu panel" role="dialog" aria-modal="true" hidden>
+      <div id="stars" aria-hidden="true"></div>
+      <h2></h2>
+      <p class="why"></p>
+      <p class="nextgoal"></p>
+      <button type="button" class="ga-button big" data-primary id="continue"></button>
+    </section>
+
+    <section id="shop" class="ga-menu panel" role="dialog" aria-modal="true" hidden>
+      <h2>¡Pausa de taller!</h2>
+      <p>Elijan una mejora para el generador:</p>
+      <div id="upgrades"></div>
+    </section>
+
+    <section id="menu" class="ga-menu panel" role="dialog" aria-modal="true" hidden>
+      <h2>En pausa</h2>
+      <button type="button" class="ga-button big" data-primary data-ga-ui="resume" id="resume">Seguir</button>
+      <button type="button" class="ga-button" data-ga-ui="reset" id="reset">Empezar de nuevo</button>
+    </section>
+
+    <section id="end" class="ga-menu panel" role="dialog" aria-modal="true" hidden>
+      <h2>¡El faro está encendido!</h2>
+      <p class="why" data-ga-cause></p>
+      <img id="card" alt="Tarjeta de logro">
+      <button type="button" class="ga-button big" data-primary id="share">Compartir por WhatsApp</button>
+      <button type="button" class="ga-button" id="download">Descargar imagen</button>
+      <button type="button" class="ga-button" data-ga-ui="restart" id="restart">Jugar otra vez</button>
+    </section>
+  </main>
+  <script src="ga-kernel.js"></script>
+  <script src="rules.js"></script>
+  <script type="module" src="shell.js"></script>
+</body>
+</html>

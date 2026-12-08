@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "K1",
+      "kind": "skill",
+      "statement": "Solo hay corriente inducida mientras el imán se mueve respecto a la bobina; con el rotor quieto la aguja vuelve al centro y la luz se apaga.",
+      "misconception": "El imán guarda energía o da corriente aunque esté quieto.",
+      "sourceId": "openstax-physics-2e",
+      "section": "OpenStax Física universitaria vol. 2, cap. 13 (Inducción electromagnética), §13.1",
+      "boundary": "simplified",
+      "boundaryNote": "Modelo cualitativo: la corriente es proporcional a la rapidez del rotor, a las vueltas y a la intensidad del imán, con forma de campana al pasar cada polo. Sin ley de Lenz, sin Ohm, sin unidades.",
+      "verification": "Desde reset, esperar sin impulsar deja speed = 0 y needle = 0 (R10).",
+      "dependsOn": []
+    },
+    {
+      "id": "K2",
+      "kind": "fact",
+      "statement": "El sentido de la corriente depende del polo que pasa: polo N → aguja a la derecha, polo S → a la izquierda.",
+      "sourceId": "openstax-physics-2e",
+      "section": "§13.1",
+      "boundary": "simplified",
+      "boundaryNote": "Convención fija del juego acordada con el docente; no se modela el cambio de signo al acercarse y alejarse.",
+      "verification": "Con el rotor girando, needle > 0 cuando el polo más cercano es N y needle < 0 cuando es S.",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K3",
+      "kind": "skill",
+      "statement": "Más rapidez, más vueltas de bobina y un imán más fuerte dan más corriente.",
+      "sourceId": "openstax-physics-2e",
+      "section": "§13.1–13.2",
+      "boundary": "simplified",
+      "boundaryNote": "Multiplicadores cualitativos (vueltas ×1.35, imán ×1.35).",
+      "verification": "Con la misma rapidez, la potencia con mejora de vueltas o imán es mayor que sin ella.",
+      "dependsOn": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "fact",
+      "statement": "No hay energía gratis: el generador solo entrega luz mientras alguien lo mueve; al soltar, se detiene y la luz se apaga.",
+      "sourceId": "openstax-physics-2e",
+      "section": "§13.1, aplicaciones: generadores",
+      "boundary": "simplified",
+      "boundaryNote": "Fricción constante por tick y freno extra al soltar.",
+      "verification": "En el modo release la rapidez decae a 0 y la luz baja a 0.",
+      "dependsOn": [
+        "K1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "openstax-physics-2e",
+      "publisher": "OpenStax",
+      "title": "Física universitaria, volumen 2",
+      "url": "https://openstax.org/details/books/university-physics-volume-2",
+      "scope": "public"
+    }
+  ]
+}

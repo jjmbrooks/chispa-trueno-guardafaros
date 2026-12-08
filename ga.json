@@ -1,0 +1,222 @@
+{
+  "id": "chispa-trueno-guardafaros",
+  "title": "Chispa y Trueno: guardafaros",
+  "version": "0.1.0",
+  "claims": {
+    "knowledge": true,
+    "agents": true
+  },
+  "platforms": [
+    "phone"
+  ],
+  "i18n": {
+    "locales": [
+      "es"
+    ],
+    "default": "es"
+  },
+  "pipeline": 2,
+  "template": "timing-arcade",
+  "engine": "realtime",
+  "genre": "Timing arcade (arcade de ritmo)",
+  "workflow": "timing-arcade",
+  "entry": "game/index.html",
+  "domain": "inducción electromagnética cualitativa (generador de imán y bobina)",
+  "knowledgeGoal": "Mantener girando un imán junto a una bobina para inducir corriente: solo hay corriente mientras el imán se mueve; el polo N mueve la aguja a la derecha y el S a la izquierda; más rapidez, más vueltas y un imán más fuerte dan más corriente; al soltar, la luz se apaga.",
+  "minutes": 10,
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "look": {
+    "style": "pop-comic",
+    "dimension": "2d",
+    "stylisation": "Spot inks, halftone and punchy framing.",
+    "camera": "Vista frontal de un generador de manivela en un muelle, con el faro al fondo.",
+    "conceit": "Un rotor con imán pasa junto a una bobina; la aguja del detector y el faro responden a su movimiento.",
+    "palette": [
+      "#e3a94b",
+      "#ffe174",
+      "#241f3a",
+      "#842950",
+      "#ffffff",
+      "#a7353a",
+      "#20584d",
+      "#553061",
+      "#241f3a",
+      "#c7709f"
+    ]
+  },
+  "art": {
+    "line": "open",
+    "staging": {
+      "cases": [
+        {
+          "id": "first-contact",
+          "actor": "instrument",
+          "action": "act",
+          "seed": 1,
+          "prefix": []
+        }
+      ]
+    }
+  },
+  "style": {
+    "pack": "bold-comic"
+  },
+  "catalogue": {
+    "setting": "costa-grande-faro-tras-huracan",
+    "era": "contemporary",
+    "coreVerb": "impulsar",
+    "layout": "generador-frontal-vertical",
+    "paletteFamily": "bold-comic"
+  },
+  "onboarding": {
+    "firstAction": "act"
+  },
+  "firstlook": {
+    "es": {
+      "about": [
+        "Chispa y Trueno: guardafaros"
+      ],
+      "goal": [
+        "Lleven la aguja a la zona roja (N) y a la azul (S)"
+      ],
+      "firstAction": [
+        "¡ARRANCAR!",
+        "¡IMPULSO!"
+      ],
+      "confirmed": [
+        "¡Arranca!"
+      ],
+      "nextAction": [
+        "Toquen cuando un polo pase por la bobina."
+      ]
+    }
+  },
+  "anim": {
+    "cases": [
+      {
+        "id": "first-contact",
+        "seed": 1,
+        "prefix": [],
+        "action": "act"
+      }
+    ]
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
+  "env": {
+    "version": 1,
+    "observationSpace": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "integer"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "t": {
+          "type": "integer"
+        },
+        "ticks": {
+          "type": "integer"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "needle": {
+          "type": "number"
+        },
+        "light": {
+          "type": "number"
+        },
+        "pole": {
+          "type": "string"
+        },
+        "phase": {
+          "type": "number"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "integer"
+        },
+        "rights": {
+          "type": "integer"
+        },
+        "lefts": {
+          "type": "integer"
+        },
+        "held": {
+          "type": "integer"
+        },
+        "gust": {
+          "type": "integer"
+        },
+        "upgrades": {
+          "type": "object"
+        }
+      }
+    },
+    "actionSpace": {
+      "act": {},
+      "wait": {},
+      "next": {},
+      "retry": {},
+      "up-vueltas": {},
+      "up-iman": {},
+      "up-engrane": {}
+    },
+    "seats": {
+      "mode": "turn",
+      "ids": [
+        "player"
+      ]
+    },
+    "tasks": {
+      "difficulties": [
+        0,
+        1,
+        2
+      ],
+      "defaultDifficulty": 1,
+      "scenarios": [
+        "solo"
+      ],
+      "splits": {
+        "train": {
+          "from": 100000,
+          "to": 199999
+        },
+        "heldout": {
+          "from": 400000,
+          "to": 499999
+        },
+        "showcase": {
+          "from": 700000,
+          "to": 709999
+        }
+      }
+    },
+    "capabilities": [
+      {
+        "id": "keep-rotor-spinning",
+        "description": "Impulsar el rotor cuando un polo pasa por la bobina para mantener la corriente y la luz con ráfagas que lo frenan.",
+        "eval": {
+          "split": "heldout",
+          "scenario": "solo",
+          "metrics": [
+            "success",
+            "score"
+          ]
+        },
+        "leakCheck": "Cambiar el desfase inicial del rotor sin cambiar la fase visible."
+      }
+    ]
+  },
+  "orientation": "portrait"
+}

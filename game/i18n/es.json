@@ -1,0 +1,71 @@
+{
+  "title": "Chispa y Trueno: guardafaros",
+  "defaultNames": "Pareja de Faraday",
+  "levels": [
+    {
+      "name": "Nivel 1 · Aguja detective",
+      "goal": "Lleven la aguja a la zona roja (N) y a la azul (S)",
+      "intro": "Toquen ¡IMPULSO! cuando un polo pase por la bobina. Miren hacia dónde va la aguja.",
+      "clear": "Con el polo N la aguja va a la derecha; con el S, a la izquierda. Con el imán quieto, se queda en el centro.",
+      "next": "Siguiente: Nivel 2 · Más corriente. Enciendan los 3 LED como una linterna de manivela."
+    },
+    {
+      "name": "Nivel 2 · Más corriente",
+      "goal": "Mantengan los 3 LED encendidos: {held} de {hold}",
+      "intro": "Más rapidez da más luz. En la pausa de taller elijan una mejora.",
+      "clear": "Más rapidez, más vueltas de bobina y un imán más fuerte dan más corriente.",
+      "next": "Siguiente: Nivel 3 · Apagón en el faro. Viene la tormenta: túrnense para mantener la luz."
+    },
+    {
+      "name": "Nivel 3 · Apagón en el faro",
+      "goal": "Faro encendido para los barcos: {held} de {hold}",
+      "intro": "Las ráfagas frenan el rotor. Túrnense cuando aparezca «¡Cambio!».",
+      "clear": "Soltaron la manivela: el rotor se detuvo y el faro se apagó. Sin movimiento no hay corriente. ¡No hay energía gratis!",
+      "next": ""
+    }
+  ],
+  "notices": {
+    "start": "¡Arranca! Ahora toquen cuando un polo pase por la bobina.",
+    "hit": "¡Bien!",
+    "perfectHit": "¡Perfecto!",
+    "early": "¡Pronto! Esperen a que el polo llegue a la bobina.",
+    "late": "¡Tarde! El polo ya pasó.",
+    "missed": "Se les fue un polo: la racha se rompió.",
+    "again": "Ese polo ya recibió impulso; esperen el siguiente.",
+    "stopped": "El rotor está quieto: sin movimiento no hay corriente. ¡Denle un impulso!",
+    "release": "¡Faro encendido! Ahora suelten la manivela y miren qué pasa…",
+    "right": "Polo N: la aguja va a la derecha ⇒",
+    "left": "Polo S: la aguja va a la izquierda ⇐"
+  },
+  "fail": {
+    "title": "Se acabó el tiempo",
+    "why": "Les faltó corriente. Encadenen impulsos a tiempo para que el rotor gire más rápido. La ventana ahora es un poco más ancha.",
+    "button": "Intentar otra vez"
+  },
+  "clearTitle": [
+    "¡La aguja los obedece!",
+    "¡Tres LED encendidos!",
+    "¡El faro está encendido!"
+  ],
+  "continue": "Siguiente nivel",
+  "upgrades": {
+    "vueltas": [
+      "Más vueltas de bobina",
+      "La bobina pasa de 6 a 10 vueltas de cable."
+    ],
+    "iman": [
+      "Imán más fuerte",
+      "Un imán de neodimio en lugar del de ferretería."
+    ],
+    "engrane": [
+      "Engrane rápido",
+      "Cada impulso hace girar más rápido el rotor."
+    ]
+  },
+  "swap": "¡Cambio! Te toca, {name}",
+  "endWhy": "{names}: {points} puntos · récord en este celular: {best}",
+  "progressL1": "N ⇒ {rights}/{goalR} · S ⇐ {lefts}/{goalL}",
+  "progressHold": "Luz {pct}%",
+  "streak": "Racha x{streak}",
+  "points": "{points} pts"
+}
