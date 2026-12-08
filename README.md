@@ -8,7 +8,7 @@ Arcade de ritmo para celular, en español, sobre **inducción electromagnética*
 Pasó el huracán y el faro de la Costa Grande se quedó sin luz. Chispa y Trueno, dos robots guardafaros, tienen un generador de manivela: un imán que gira junto a una bobina. Toquen **¡IMPULSO!** justo cuando un polo del imán pasa por la bobina: el rotor gira más rápido, la aguja se dispara y el faro brilla.
 
 ## Niveles
-1. **Aguja detective**: el polo N (rojo) manda la aguja a la derecha y el S (azul) a la izquierda. Con el rotor quieto, la aguja se queda en el centro.
+1. **Aguja detective**: cuando un polo se acerca a la bobina, la aguja va a un lado; cuando se aleja, va al otro (con el S pasa al revés). Cada paso de un polo da un vaivén de ida y vuelta. Con el rotor quieto, la aguja se queda en el centro: lo que produce corriente es el cambio.
 2. **Más corriente**: enciendan 3 LED, como en una linterna de manivela. En la pausa de taller elijan más vueltas de bobina, un imán más fuerte o un engrane rápido.
 3. **Apagón en el faro**: las ráfagas frenan el rotor y la pareja se turna. Al final sueltan la manivela: el rotor se detiene y el faro se apaga. No hay energía gratis.
 

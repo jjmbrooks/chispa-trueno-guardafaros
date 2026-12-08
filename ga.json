@@ -22,7 +22,7 @@
   "workflow": "timing-arcade",
   "entry": "game/index.html",
   "domain": "inducción electromagnética cualitativa (generador de imán y bobina)",
-  "knowledgeGoal": "Mantener girando un imán junto a una bobina para inducir corriente: solo hay corriente mientras el imán se mueve; el polo N mueve la aguja a la derecha y el S a la izquierda; más rapidez, más vueltas y un imán más fuerte dan más corriente; al soltar, la luz se apaga.",
+  "knowledgeGoal": "Mantener girando un imán junto a una bobina para inducir corriente: solo hay corriente mientras el imán se mueve; cuando un polo se acerca la aguja va a un lado y cuando se aleja va al otro (el S al revés); más rapidez, más vueltas y un imán más fuerte dan más corriente; al soltar, la luz se apaga.",
   "minutes": 10,
   "viewport": {
     "width": 390,
@@ -80,7 +80,7 @@
         "Chispa y Trueno: guardafaros"
       ],
       "goal": [
-        "Lleven la aguja a la zona roja (N) y a la azul (S)"
+        "Consigan vaivenes de la aguja a la derecha y a la izquierda"
       ],
       "firstAction": [
         "¡ARRANCAR!",

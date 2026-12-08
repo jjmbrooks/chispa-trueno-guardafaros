@@ -4,9 +4,9 @@
   "levels": [
     {
       "name": "Nivel 1 · Aguja detective",
-      "goal": "Lleven la aguja a la zona roja (N) y a la azul (S)",
+      "goal": "Consigan vaivenes de la aguja a la derecha y a la izquierda",
       "intro": "Toquen ¡IMPULSO! cuando un polo pase por la bobina. Miren hacia dónde va la aguja.",
-      "clear": "Con el polo N la aguja va a la derecha; con el S, a la izquierda. Con el imán quieto, se queda en el centro.",
+      "clear": "Cuando el polo se acerca, la aguja va a un lado; cuando se aleja, va al otro. Con el S pasa al revés. Con el imán quieto, se queda en el centro: lo que produce corriente es el cambio.",
       "next": "Siguiente: Nivel 2 · Más corriente. Enciendan los 3 LED como una linterna de manivela."
     },
     {
@@ -34,8 +34,8 @@
     "again": "Ese polo ya recibió impulso; esperen el siguiente.",
     "stopped": "El rotor está quieto: sin movimiento no hay corriente. ¡Denle un impulso!",
     "release": "¡Faro encendido! Ahora suelten la manivela y miren qué pasa…",
-    "right": "Polo N: la aguja va a la derecha ⇒",
-    "left": "Polo S: la aguja va a la izquierda ⇐"
+    "right": "Polo acercándose: la aguja va a un lado ⇒",
+    "left": "Polo alejándose: la aguja va al otro ⇐"
   },
   "fail": {
     "title": "Se acabó el tiempo",
@@ -51,7 +51,7 @@
   "upgrades": {
     "vueltas": [
       "Más vueltas de bobina",
-      "La bobina pasa de 6 a 10 vueltas de cable."
+      "Más vueltas de cable en la bobina."
     ],
     "iman": [
       "Imán más fuerte",
@@ -64,7 +64,7 @@
   },
   "swap": "¡Cambio! Te toca, {name}",
   "endWhy": "{names}: {points} puntos · récord en este celular: {best}",
-  "progressL1": "N ⇒ {rights}/{goalR} · S ⇐ {lefts}/{goalL}",
+  "progressL1": "⇒ {rights}/{goalR} · ⇐ {lefts}/{goalL}",
   "progressHold": "Luz {pct}%",
   "streak": "Racha x{streak}",
   "points": "{points} pts",

@@ -30,7 +30,7 @@
   function freshLevel(S, level) {
     Object.assign(S, {
       level, mode: level === 0 ? 'play' : 'play', t: 0, angle: 0.25, speed: 0, needle: 0, light: 0,
-      used: -1, peak: 0, rights: 0, lefts: 0, held: 0, gust: 0, player: 0, shop: false,
+      used: -1, swing: 0, rights: 0, lefts: 0, held: 0, gust: 0, player: 0, shop: false,
       goodLevel: 0, notice: '', ok: null, lastDelta: null, released: 0,
     });
     if (level < 2) S.up = S.level === 0 ? { vueltas: false, iman: false, engrane: false } : S.up;
@@ -57,16 +57,18 @@
   }
   const assist = (S) => 1 + 0.2 * Math.min(S.levelFails || 0, 2);
   const inWindow = (S) => Math.abs(nearest(S).d) <= config.window * tier(S).window * assist(S);
-  // Corriente inducida (cualitativa): solo con movimiento; sentido según el polo; crece con
-  // rapidez, vueltas de la bobina e intensidad del imán.
+  // Corriente inducida (cualitativa): solo con movimiento; el sentido depende del CAMBIO:
+  // se usa la derivada de la campana respecto a la posición del polo. Polo acercándose
+  // (d < 0): aguja a un lado; polo alejándose (d > 0): aguja al otro lado (pasa por 0 en el
+  // centro). El polo S invierte el sentido. Girar al revés invierte la aguja. Sin clamp.
   function current(S) {
-    if (S.speed < 1e-6) return 0;
+    if (Math.abs(S.speed) < 1e-6) return 0;
     const n = nearest(S);
-    const bump = Math.exp(-Math.pow(n.d / 0.09, 2));
+    const bump = -(n.d / 0.09) * Math.exp(-Math.pow(n.d / 0.09, 2)) * 2.33;
     const size = (S.speed / config.fullSpeed) * turns(S) * magnet(S) * bump;
-    return (n.pole === 'N' ? 1 : -1) * cap(size, 0, 1.4);
+    return (n.pole === 'N' ? 1 : -1) * size;
   }
-  const power = (S) => cap((S.speed / config.fullSpeed) * turns(S) * magnet(S) * 72, 0, 100);
+  const power = (S) => cap((Math.abs(S.speed) / config.fullSpeed) * turns(S) * magnet(S) * 72, 0, 100);
   const status = (S) => S.done[2] && S.mode === 'won' ? 'won' : S.fails >= 5 ? 'lost' : 'playing';
 
   function actions(S) {
@@ -90,22 +92,27 @@
     if (S.mode === 'play' && S.t > 0 && S.t % lv.swapEvery === 0) { S.player = 1 - S.player; S.notice = 'swap'; S.events = ['swap']; }
     if (S.mode === 'release') friction = 0.95;
     S.speed *= friction;
-    if (S.speed < config.stopped * 0.35) S.speed = 0;
+    if (Math.abs(S.speed) < config.stopped * 0.35) S.speed = 0;
     S.angle += S.speed;
     S.needle = current(S);
     S.light += (power(S) - S.light) * (S.mode === 'release' ? 0.15 : 0.08);
     if (S.light < 2 && S.speed === 0) S.light = 0;
     const after = nearest(S);
-    // Pico de la aguja durante el paso de un polo
-    if (Math.abs(after.d) <= 0.12) S.peak = Math.abs(S.needle) > Math.abs(S.peak) ? S.needle : S.peak;
-    if (before.index !== after.index || (Math.abs(before.d) <= 0.12 && Math.abs(after.d) > 0.12)) {
-      // el polo salió de la bobina
-      if (Math.abs(before.d) <= 0.12 && Math.abs(after.d) > 0.12) {
-        if (S.level === 0 && S.peak >= lv.peak) { S.rights = Math.min(lv.goalRight, S.rights + 1); S.events = ['right']; }
-        if (S.level === 0 && S.peak <= -lv.peak) { S.lefts = Math.min(lv.goalLeft, S.lefts + 1); S.events = ['left']; }
-        if (S.used !== before.index && S.speed > config.stopped && S.mode === 'play') { if (S.streak) S.events = ['missed']; S.streak = 0; }
-        S.peak = 0;
+    // Vaivenes de la aguja: un vaivén termina cuando la aguja vuelve a la zona central
+    // después de haber llegado a una marca (roja a la derecha, azul a la izquierda).
+    const thr = lv.peak;
+    if (S.needle >= thr) S.swing = 1;
+    else if (S.needle <= -thr) S.swing = -1;
+    else if (Math.abs(S.needle) < thr * 0.4 && S.swing) {
+      if (S.level === 0) {
+        if (S.swing === 1 && S.rights < lv.goalRight) { S.rights++; S.events.push('right'); }
+        if (S.swing === -1 && S.lefts < lv.goalLeft) { S.lefts++; S.events.push('left'); }
       }
+      S.swing = 0;
+    }
+    if (Math.abs(before.d) <= 0.12 && Math.abs(after.d) > 0.12) {
+      // el polo salió de la bobina sin recibir impulso
+      if (S.used !== before.index && Math.abs(S.speed) > config.stopped && S.mode === 'play') { if (S.streak) S.events.push('missed'); S.streak = 0; }
     }
     S.t++;
     if (S.mode === 'release') {

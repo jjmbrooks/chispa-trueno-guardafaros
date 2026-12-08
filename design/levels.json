@@ -7,13 +7,13 @@
       "intendedDifficulty": 1,
       "newConcepts": [
         "Solo hay corriente con movimiento",
-        "Polo N a la derecha, polo S a la izquierda"
+        "Polo acercándose: aguja a un lado; alejándose: al otro (S al revés)"
       ],
       "rules": [
         "K1",
         "K2"
       ],
-      "goal": "Llevar la aguja 8 veces a cada zona."
+      "goal": "Conseguir 10 vaivenes de la aguja a cada lado."
     },
     {
       "id": "rhythm",

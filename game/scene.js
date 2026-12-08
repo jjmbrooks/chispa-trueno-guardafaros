@@ -203,7 +203,7 @@ function generator(c, g, S, angle, time, recent) {
     rect(c, x - bw / turns * 0.42, by, bw / turns * 0.84, bh, blend(COPPER, '#ffe9a0', glow * 0.7), 4);
   }
   c.strokeStyle = ink; c.lineWidth = 3; c.strokeRect(cx - bw / 2 - 6, by - 4, bw + 12, bh + 8);
-  text(c, S.up.vueltas ? 'BOBINA x10' : 'BOBINA', cx, by - 14, 15, P.surface, ink);
+  text(c, S.up.vueltas ? 'BOBINA CON MÁS VUELTAS' : 'BOBINA', cx, by - 14, 15, P.surface, ink);
   if (S.up.iman) text(c, 'IMÁN FUERTE', cx, cy + R * 1.0, 14, '#fff', ink);
   if (live) text(c, '¡AHORA!', cx + bw * 0.9, by + bh / 2, 22, P.surface, ink, -0.15);
   if (recent && recent.ok && recent.age < 1050) sparks(c, cx, by + bh / 2, recent.age, P.surface, recent.perfect ? 1.3 : 0.9);
@@ -228,8 +228,8 @@ function gauge(c, g, S, level, peakMark) {
     const a = -Math.PI / 2 + i / 6 * span * 1.4;
     line(c, [[gx + Math.cos(a) * gr * 0.82, gy + Math.sin(a) * gr * 0.82], [gx + Math.cos(a) * gr, gy + Math.sin(a) * gr]], ink, i === 0 ? 4 : 2);
   }
-  text(c, 'S', gx - gr * 0.9, gy - 4, 22, S_BLUE, '#fffbe8');
-  text(c, 'N', gx + gr * 0.9, gy - 4, 22, N_RED, '#fffbe8');
+  text(c, '⇐', gx - gr * 0.9, gy - 6, 24, S_BLUE, '#fffbe8');
+  text(c, '⇒', gx + gr * 0.9, gy - 6, 24, N_RED, '#fffbe8');
   text(c, '0', gx, gy - gr - 4, 14, ink, null);
   const a = -Math.PI / 2 + clamp(S.needle, -1.4, 1.4) * span;
   line(c, [[gx, gy], [gx + Math.cos(a) * gr * 0.92, gy + Math.sin(a) * gr * 0.92]], P.accent, 5);

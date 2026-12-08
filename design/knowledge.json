@@ -9,22 +9,23 @@
       "sourceId": "openstax-physics-2e",
       "section": "OpenStax Física universitaria vol. 2, cap. 13 (Inducción electromagnética), §13.1",
       "boundary": "simplified",
-      "boundaryNote": "Modelo cualitativo: la corriente es proporcional a la rapidez del rotor, a las vueltas y a la intensidad del imán, con forma de campana al pasar cada polo. Sin ley de Lenz, sin Ohm, sin unidades.",
+      "boundaryNote": "Modelo cualitativo: la corriente es proporcional a la rapidez del rotor, a las vueltas y a la intensidad del imán, con un vaivén (derivada de campana) al pasar cada polo. Sin ley de Lenz, sin Ohm, sin unidades.",
       "verification": "Desde reset, esperar sin impulsar deja speed = 0 y needle = 0 (R10).",
       "dependsOn": []
     },
     {
       "id": "K2",
       "kind": "fact",
-      "statement": "El sentido de la corriente depende del polo que pasa: polo N → aguja a la derecha, polo S → a la izquierda.",
+      "statement": "El sentido de la corriente depende del cambio: cuando un polo llega a la bobina la aguja va a un lado y cuando se aleja va al otro; el polo contrario lo hace al revés. Cada paso de un polo produce un vaivén de ida y vuelta (corriente alterna, como un dinamo real).",
       "sourceId": "openstax-physics-2e",
       "section": "§13.1",
       "boundary": "simplified",
-      "boundaryNote": "Convención fija del juego acordada con el docente; no se modela el cambio de signo al acercarse y alejarse.",
-      "verification": "Con el rotor girando, needle > 0 cuando el polo más cercano es N y needle < 0 cuando es S.",
+      "boundaryNote": "Modelo cualitativo: la corriente es proporcional al cambio del flujo; se usa la derivada de una campana respecto a la posición del polo. Sin fórmulas, sin ley de Lenz.",
+      "verification": "Con el rotor girando, dentro de un mismo paso de polo la aguja cambia de signo entre la llegada (d < 0) y la salida (d > 0); girar al revés invierte ambos lados.",
       "dependsOn": [
         "K1"
-      ]
+      ],
+      "misconception": "Creer que cada polo manda siempre la aguja a un lado fijo."
     },
     {
       "id": "K3",

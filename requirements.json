@@ -102,7 +102,7 @@
     {
       "id": "R11",
       "source": "domain",
-      "text": "Impulsar al pasar el polo norte mueve la aguja a un lado; impulsarla al pasar el polo sur la mueve al otro. El nivel 1 pide ambas direcciones.",
+      "text": "[Corrección de Aguilar, 7:35] El sentido de la corriente depende del cambio: cuando un polo llega a la bobina la aguja va a un lado y cuando se aleja va al otro; el polo contrario lo hace al revés. Cada paso de un polo da un vaivén de ida y vuelta. El nivel 1 cuenta vaivenes a la derecha y a la izquierda, sin ligarlos a un polo.",
       "check": {
         "kind": "play"
       }
