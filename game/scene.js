@@ -217,19 +217,20 @@ function gauge(c, g, S, level, peakMark) {
   c.beginPath(); c.arc(gx, gy, gr, Math.PI, TAU); c.strokeStyle = ink; c.lineWidth = 3; c.stroke();
   const span = Math.PI / 3;
   if (peakMark) {
-    for (const [sgn, col] of [[1, N_RED], [-1, S_BLUE]]) {
+    // Marcas de meta del mismo color neutro en ambos lados: nada debe sugerir «N = derecha».
+    for (const sgn of [1, -1]) {
       c.beginPath();
       const a0 = -Math.PI / 2 + sgn * span * peakMark, a1 = -Math.PI / 2 + sgn * span * 1.4;
       c.arc(gx, gy, gr - 9, Math.min(a0, a1), Math.max(a0, a1));
-      c.strokeStyle = col; c.lineWidth = 14; c.stroke();
+      c.strokeStyle = ink; c.lineWidth = 14; c.stroke();
     }
   }
   for (let i = -6; i <= 6; i++) {
     const a = -Math.PI / 2 + i / 6 * span * 1.4;
     line(c, [[gx + Math.cos(a) * gr * 0.82, gy + Math.sin(a) * gr * 0.82], [gx + Math.cos(a) * gr, gy + Math.sin(a) * gr]], ink, i === 0 ? 4 : 2);
   }
-  text(c, '⇐', gx - gr * 0.9, gy - 6, 24, S_BLUE, '#fffbe8');
-  text(c, '⇒', gx + gr * 0.9, gy - 6, 24, N_RED, '#fffbe8');
+  text(c, '⇐', gx - gr * 0.9, gy - 6, 24, ink, '#fffbe8');
+  text(c, '⇒', gx + gr * 0.9, gy - 6, 24, ink, '#fffbe8');
   text(c, '0', gx, gy - gr - 4, 14, ink, null);
   const a = -Math.PI / 2 + clamp(S.needle, -1.4, 1.4) * span;
   line(c, [[gx, gy], [gx + Math.cos(a) * gr * 0.92, gy + Math.sin(a) * gr * 0.92]], P.accent, 5);
