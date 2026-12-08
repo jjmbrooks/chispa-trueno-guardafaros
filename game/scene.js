@@ -163,7 +163,7 @@ function generator(c, g, S, angle, time, recent) {
   // ventana de fase (zona de la bobina)
   const n = window.GAME_RULES.nearest({ ...S, angle });
   const winHalf = window.GAME_RULES.config.window * (1 + 0.2 * Math.min(S.levelFails || 0, 2)) * TAU;
-  const live = Math.abs(n.d) * TAU <= winHalf && S.speed > 0 && S.used !== n.index;
+  const live = S.mode === 'play' && Math.abs(n.d) * TAU <= winHalf && S.speed > 0 && S.used !== n.index;
   c.save();
   c.beginPath(); c.moveTo(cx, cy);
   c.arc(cx, cy, R * 1.28, -Math.PI / 2 - winHalf, -Math.PI / 2 + winHalf); c.closePath();

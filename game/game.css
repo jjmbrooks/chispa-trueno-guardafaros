@@ -14,7 +14,8 @@ body { font-size: 16px; -webkit-tap-highlight-color: transparent; user-select: n
 #timebar { height: 10px; border: 3px solid var(--ga-ink); background: #fff8; }
 #timebar i { display: block; height: 100%; background: var(--ga-success); transition: width .2s linear; }
 #timebar.low i { background: var(--ga-danger); }
-#controls { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; justify-content: center; }
+#controls { position: absolute; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#prompt { margin: 0; font-size: 16px; background: #fff; }
 #impulse { width: min(86vw, 340px); min-height: 78px; font-size: 34px; letter-spacing: .04em; touch-action: manipulation; }
 #impulse.flash { transform: scale(.96); background: var(--ga-success); }
 #impulse:disabled { opacity: .5; }

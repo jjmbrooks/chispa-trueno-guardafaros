@@ -140,5 +140,15 @@
         "kind": "play"
       }
     }
+  ],
+  "ruleSources": [
+    {
+      "id": "openstax-physics-2e",
+      "publisher": "OpenStax",
+      "url": "https://openstax.org/details/books/university-physics-volume-2",
+      "version": "University Physics Volume 2, cap. 13",
+      "summary": "Inducción electromagnética: un flujo magnético que cambia induce corriente; generadores.",
+      "scope": "public"
+    }
   ]
 }

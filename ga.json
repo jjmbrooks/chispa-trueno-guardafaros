@@ -158,7 +158,18 @@
           "type": "integer"
         },
         "upgrades": {
-          "type": "object"
+          "type": "object",
+          "properties": {
+            "vueltas": {
+              "type": "boolean"
+            },
+            "iman": {
+              "type": "boolean"
+            },
+            "engrane": {
+              "type": "boolean"
+            }
+          }
         }
       }
     },
@@ -218,5 +229,14 @@
       }
     ]
   },
-  "orientation": "portrait"
+  "orientation": "portrait",
+  "playtest": {
+    "episodes": 12,
+    "randomEpisodes": 40,
+    "idleEpisodes": 6,
+    "maxSteps": 15000,
+    "minWinSteps": 20,
+    "rollouts": 4,
+    "rolloutDepth": 24
+  }
 }

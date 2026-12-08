@@ -12,9 +12,9 @@
     boost: 0.0042, friction: 0.9952,        // impulso y freno natural por tick
     cap: 0.030, fullSpeed: 0.030,
     levels: [
-      { id: 'aguja', ticks: 1800, goalRight: 8, goalLeft: 8, peak: 0.5 },
-      { id: 'corriente', ticks: 2400, leds: [30, 55, 80], hold: 140, shopAt: [5, 12] },
-      { id: 'apagon', ticks: 1800, lit: 45, hold: 500, gustEvery: 160, gustLen: 45, gustFriction: 0.986, swapEvery: 300, release: 90 },
+      { id: 'aguja', ticks: 2400, goalRight: 10, goalLeft: 10, peak: 0.5, swapEvery: 400 },
+      { id: 'corriente', ticks: 3000, leds: [30, 55, 80], hold: 200, shopAt: [5, 12], swapEvery: 400 },
+      { id: 'apagon', ticks: 2400, lit: 45, hold: 700, gustEvery: 160, gustLen: 45, gustFriction: 0.986, swapEvery: 300, release: 90 },
     ],
     upgrades: { vueltas: { turns: 1.35 }, iman: { magnet: 1.35 }, engrane: { boost: 1.3, cap: 1.2 } },
     tiers: [ { window: 1.25, friction: 1.0005 }, { window: 1, friction: 1 }, { window: 0.8, friction: 0.9995 } ],
@@ -67,7 +67,7 @@
     return (n.pole === 'N' ? 1 : -1) * cap(size, 0, 1.4);
   }
   const power = (S) => cap((S.speed / config.fullSpeed) * turns(S) * magnet(S) * 72, 0, 100);
-  const status = (S) => S.done[2] && S.mode === 'won' ? 'won' : S.fails >= 8 ? 'lost' : 'playing';
+  const status = (S) => S.done[2] && S.mode === 'won' ? 'won' : S.fails >= 5 ? 'lost' : 'playing';
 
   function actions(S) {
     if (S.mode === 'shop') return ['vueltas', 'iman', 'engrane'].filter((k) => !S.up[k]).map((k) => ({ id: 'up-' + k, type: 'upgrade' }));
@@ -86,15 +86,15 @@
     if (S.level === 2 && S.mode === 'play') {
       S.gust = (S.t % lv.gustEvery) >= lv.gustEvery - lv.gustLen ? 1 : 0;
       if (S.gust) friction = lv.gustFriction;
-      if (S.t > 0 && S.t % lv.swapEvery === 0) { S.player = 1 - S.player; S.notice = 'swap'; S.events = ['swap']; }
     }
-    if (S.mode === 'release') friction = 0.955;
+    if (S.mode === 'play' && S.t > 0 && S.t % lv.swapEvery === 0) { S.player = 1 - S.player; S.notice = 'swap'; S.events = ['swap']; }
+    if (S.mode === 'release') friction = 0.95;
     S.speed *= friction;
     if (S.speed < config.stopped * 0.35) S.speed = 0;
     S.angle += S.speed;
     S.needle = current(S);
-    S.light += (power(S) - S.light) * 0.08;
-    if (S.light < 0.5 && S.speed === 0) S.light = 0;
+    S.light += (power(S) - S.light) * (S.mode === 'release' ? 0.15 : 0.08);
+    if (S.light < 2 && S.speed === 0) S.light = 0;
     const after = nearest(S);
     // Pico de la aguja durante el paso de un polo
     if (Math.abs(after.d) <= 0.12) S.peak = Math.abs(S.needle) > Math.abs(S.peak) ? S.needle : S.peak;
@@ -110,7 +110,7 @@
     S.t++;
     if (S.mode === 'release') {
       S.released++;
-      if (S.released >= lv.release) { S.mode = 'won'; S.done[2] = true; S.notice = 'won'; S.events = ['won']; }
+      if (S.released >= lv.release && S.speed === 0 && S.light === 0) { S.mode = 'won'; S.done[2] = true; S.notice = 'won'; S.events = ['won']; }
       return;
     }
     // metas

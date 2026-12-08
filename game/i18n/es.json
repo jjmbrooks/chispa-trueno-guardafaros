@@ -21,7 +21,7 @@
       "goal": "Faro encendido para los barcos: {held} de {hold}",
       "intro": "Las ráfagas frenan el rotor. Túrnense cuando aparezca «¡Cambio!».",
       "clear": "Soltaron la manivela: el rotor se detuvo y el faro se apagó. Sin movimiento no hay corriente. ¡No hay energía gratis!",
-      "next": ""
+      "next": "¡Lo lograron! Ahora pueden compartir su tarjeta."
     }
   ],
   "notices": {
@@ -67,5 +67,7 @@
   "progressL1": "N ⇒ {rights}/{goalR} · S ⇐ {lefts}/{goalL}",
   "progressHold": "Luz {pct}%",
   "streak": "Racha x{streak}",
-  "points": "{points} pts"
+  "points": "{points} pts",
+  "prompt": "Toquen cuando un polo pase por la bobina",
+  "lostTitle": "El faro sigue apagado"
 }

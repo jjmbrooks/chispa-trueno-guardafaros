@@ -60,6 +60,8 @@ function hud() {
   $('#timebar i').style.width = Math.max(0, left * 100).toFixed(1) + '%';
   $('#timebar').classList.toggle('low', left < 0.25);
   $('#impulse').disabled = S.mode !== 'play' || root.dataset.gaState !== 'playing';
+  $('#prompt').textContent = T.prompt;
+  $('#prompt').hidden = !(S.level === 0 && S.goodLevel < 6 && S.mode === 'play');
   $('#impulse').textContent = S.mode === 'release' ? 'SUELTEN…' : S.speed < config.stopped ? '¡ARRANCAR!' : '¡IMPULSO!';
 }
 
@@ -116,6 +118,7 @@ function sync() {
     if (S.mode === 'play' && (lastMode === 'clear' || lastMode === 'failed' || lastMode === undefined)) toast(T.levels[S.level].intro);
     if (S.mode === 'release') toast(T.notices.release);
     if (S.mode === 'won') finish();
+    if (G.status() === 'lost' && root.dataset.gaState !== 'ended') finish();
     lastMode = S.mode;
   }
   overlay();
@@ -246,6 +249,7 @@ async function finish() {
   const S = game.S;
   saveBest(S.points);
   setState('ended');
+  $('#end h2').textContent = G.status() === 'won' ? T.clearTitle[2] : T.lostTitle;
   $('#end .why').textContent = fill(T.endWhy, { names, points: S.points, best: best() });
   cardBlob = await makeCard(S);
   const img = $('#card');
