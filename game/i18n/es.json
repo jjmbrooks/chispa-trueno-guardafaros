@@ -34,8 +34,8 @@
     "again": "Ese polo ya recibió impulso; esperen el siguiente.",
     "stopped": "El rotor está quieto: sin movimiento no hay corriente. ¡Denle un impulso!",
     "release": "¡Faro encendido! Ahora suelten la manivela y miren qué pasa…",
-    "right": "Polo acercándose: la aguja va a un lado ⇒",
-    "left": "Polo alejándose: la aguja va al otro ⇐"
+    "arriving": "Polo llegando a la bobina: la aguja se mueve",
+    "leaving": "Polo alejándose: la aguja regresa y se va al otro lado"
   },
   "fail": {
     "title": "Se acabó el tiempo",

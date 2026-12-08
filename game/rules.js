@@ -99,15 +99,26 @@
     if (S.light < 2 && S.speed === 0) S.light = 0;
     const after = nearest(S);
     // Vaivenes de la aguja: un vaivén termina cuando la aguja vuelve a la zona central
-    // después de haber llegado a una marca (roja a la derecha, azul a la izquierda).
+    // (o cruza directo al otro lado) después de haber llegado a una marca.
     const thr = lv.peak;
-    if (S.needle >= thr) S.swing = 1;
-    else if (S.needle <= -thr) S.swing = -1;
-    else if (Math.abs(S.needle) < thr * 0.4 && S.swing) {
-      if (S.level === 0) {
-        if (S.swing === 1 && S.rights < lv.goalRight) { S.rights++; S.events.push('right'); }
-        if (S.swing === -1 && S.lefts < lv.goalLeft) { S.lefts++; S.events.push('left'); }
-      }
+    const center = thr * 0.4;
+    if (Math.abs(S.speed) > 0) S.approachDir = Math.sign(S.speed);
+    const countSwing = () => {
+      if (S.level !== 0) return;
+      // El vaivén de llegada termina cuando el polo está en la bobina (d ≈ 0);
+      // el de salida termina cuando el polo ya se alejó.
+      const tag = Math.abs(after.d) < 0.08 ? ':llega' : ':aleja';
+      if (S.swing === 1 && S.rights < lv.goalRight) { S.rights++; S.events.push('right' + tag); }
+      if (S.swing === -1 && S.lefts < lv.goalLeft) { S.lefts++; S.events.push('left' + tag); }
+    };
+    if (S.needle >= thr) {
+      if (S.swing === -1) countSwing();
+      S.swing = 1;
+    } else if (S.needle <= -thr) {
+      if (S.swing === 1) countSwing();
+      S.swing = -1;
+    } else if (Math.abs(S.needle) < center && S.swing) {
+      countSwing();
       S.swing = 0;
     }
     if (Math.abs(before.d) <= 0.12 && Math.abs(after.d) > 0.12) {

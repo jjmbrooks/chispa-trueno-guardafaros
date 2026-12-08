@@ -149,7 +149,7 @@ function onEvents(S) {
       swapTimer = 1600;
       if (!muted) playCue('good', 'triangle');
     }
-    if ((e === 'right' || e === 'left') && S.level === 0) toast(T.notices[e]);
+    if (/^(right|left):/.test(e) && S.level === 0) toast(T.notices[e.endsWith(':llega') ? 'arriving' : 'leaving']);
     if (e === 'missed') toast(T.notices.missed, false);
     if (e === 'timeout' && !muted) playCue('miss', 'square');
     if ((e === 'clear' || e === 'won') && !muted) playCue('won', 'square');
@@ -287,8 +287,30 @@ $('#names').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('#star
 $('#continue').onclick = () => { const id = G.legalActions()[0]?.id; if (id) G.step(id); recent = null; elapsed = 0; sync(); };
 $('#pause').onclick = () => { setState('paused'); sync(); };
 $('#resume').onclick = () => { setState('playing'); lastFrame = undefined; sync(); };
-$('#reset').onclick = () => { G.reset(seed); lastMode = undefined; setState('ready'); sync(); };
-$('#restart').onclick = () => { G.reset(seed); lastMode = undefined; recent = null; setState('playing'); sync(); };
+$('#reset').onclick = backToNames;
+// «Jugar otra vez»: vuelve a la pantalla de nombre, vacío, para que la siguiente pareja
+// no herede los nombres anteriores en su tarjeta.
+function backToNames() {
+  clearNames();
+  G.reset(seed);
+  lastMode = undefined;
+  recent = null;
+  setState('ready');
+  sync();
+}
+function clearNames() {
+  names = '';
+  $('#names').value = '';
+  try {
+    for (const k of Object.keys(localStorage)) {
+      if (/name|nombre|apodo|nick/i.test(k) && !/best/i.test(k)) localStorage.removeItem(k);
+    }
+  } catch {}
+}
+$('#restart').onclick = backToNames;
+// Al cargar (incluye recarga y volver con el botón atrás del navegador) el nombre empieza vacío.
+window.addEventListener('pageshow', () => { clearNames(); });
+clearNames();
 $('#sound').onclick = () => {
   muted = !muted;
   $('#sound').textContent = muted ? 'Sonido' : 'Sonido ✓';
